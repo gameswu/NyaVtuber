@@ -1,0 +1,3 @@
+[submodule "src/AstrBot_s/astrbot_plugin_vtb_adapter"]
+	path = src/AstrBot_s/astrbot_plugin_vtb_adapter
+	url = https://github.com/murphys7017/astrbot_plugin_vtb_adapter.git

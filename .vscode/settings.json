@@ -1,0 +1,10 @@
+{
+    "git.ignoredRepositories": [
+        "./AstrBot",
+        "./Open-LLM-VTuber",
+        "./fish-speech"
+    ],
+    "python.analysis.ignore": [
+        "./src"
+    ]
+}
