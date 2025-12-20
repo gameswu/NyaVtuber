@@ -8,8 +8,6 @@ NyaVtuber is an open-source AI VTuber project that leverages large language mode
 <!-- TODO: A demo video here -->
 
 ## Usage
-
-### Preparation
 1. Preparation of local tts by fish-speech
     - Clone the fish-speech repository and follow the instructions in the README to set up the TTS system: 
         ```bash
@@ -17,23 +15,23 @@ NyaVtuber is an open-source AI VTuber project that leverages large language mode
         cd fish-speech
         ```
 
+    - Copy the modified file `vq_manager.py` in `src/fish-speech_s/` to the fish-speech installation directory `path/to/fish-speech/fish_speech/inference_engine/`, replacing the existing file.
+
     - After setting up fish-speech, run the server:
         ```bash
         # Example command to run the API server with specific checkpoints and configurations
-        python -m tools.api_server --listen 0.0.0.0:6006 --llama-checkpoint-path "checkpoints/openaudio-s1-mini" --decoder-checkpoint-path "checkpoints/openaudio-s1-mini/codec.pth" --decoder-config-name modded_dac_vq --compile
+        python -m tools.api_server --listen 0.0.0.0:6006 --llama-checkpoint-path "checkpoints/openaudio-s1-mini" --decoder-checkpoint-path "checkpoints/openaudio-s1-mini/codec.pth" --decoder-config-name modded_dac_vq --compile --device cuda
         ```
 
     - Generate the reference voice on the API doc page. As an example, open the site `http://127.0.0.1:6006/#/` in your browser and find the api as the figure below. Directly choose the audio file and input text to generate the reference voice.
 
     <div align="center">
-    <img src="assets/images/generate_voice.png" alt="fish-speech API" width="600"/>
+    <img src="assets/images/generate_voice.png" alt="fish-speech API" width="800"/>
     </div>
 
-
-
-    > [!NOTE]
-    >
-    > `id` parameter in the API is used to specify the reference voice and it will be used in following steps.
+> [!NOTE]
+>
+> `id` parameter in the API is used to specify the reference voice and it will be used in following steps.
 
 2. Preparation of Open-LLM-VTuber
     - Download the release version of AstrBot and Open-LLM-Vtuber from their respective GitHub repositories. Refer to their documentation for installation instructions.
@@ -66,7 +64,7 @@ NyaVtuber is an open-source AI VTuber project that leverages large language mode
             # exsisting tts model options ...
             # Add the following Fish TTS local model configuration
           fish_local_tts:
-            host: 'localhost' # Fish TTS 本地服务器主机
+            host: 'http://localhost' # Fish TTS 本地服务器主机
             port: 6006 # Fish TTS 本地服务器端
             speaker_id: '' # 说话人 ID
 
